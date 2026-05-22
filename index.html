@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CV Quality Analyzer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main>
+      <section class="hero">
+        <h1>CV Quality Analyzer</h1>
+        <p>
+          Upload a CV as PDF, add the target position description, and get an AI-powered fit score with
+          strengths, gaps, and actionable suggestions.
+        </p>
+      </section>
+
+      <form id="analyzer-form" class="card">
+        <label>
+          OpenAI API Key
+          <input id="api-key" type="password" placeholder="sk-..." autocomplete="off" required />
+        </label>
+
+        <label>
+          Model
+          <input id="model" type="text" value="gpt-4.1-mini" />
+        </label>
+
+        <label>
+          Target Position Description
+          <textarea
+            id="position"
+            placeholder="Paste the role requirements, responsibilities, and preferred skills."
+            required
+          ></textarea>
+        </label>
+
+        <label>
+          CV (PDF)
+          <input id="cv-file" type="file" accept="application/pdf" required />
+        </label>
+
+        <button id="analyze-button" type="submit">Analyze CV</button>
+      </form>
+
+      <section id="result-card" class="card" hidden>
+        <h2>Result</h2>
+        <p id="result-status" class="status">Waiting for input...</p>
+        <div id="result-body"></div>
+      </section>
+    </main>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
